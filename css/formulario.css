@@ -1,0 +1,63 @@
+/* ==========================================================================
+   FORMULARIO — "Armá tu proyecto" y su versión impresa
+   ========================================================================== */
+.formulario { width: 100%; display: grid; gap: var(--e-5); }
+.formulario__avance { display: grid; gap: var(--e-3); color: var(--sol); }
+.formulario__barra { height: 3px; background: var(--grafito-600); }
+.formulario__barra span { display: block; height: 100%; width: 20%; background: var(--sol); transition: width var(--dur-media) var(--ease-out); }
+.formulario__paso, .formulario__paso > div[data-si] { display: grid; gap: var(--e-5); }
+.formulario__paso h3 { font-size: var(--t-xl); font-stretch: 110%; }
+.formulario__paso h3:focus { outline: none; }
+
+.campo { display: grid; gap: var(--e-2); border: 0; margin: 0; padding: 0; min-width: 0; }
+.campo > span, .campo legend { font-size: var(--t-sm); font-weight: 600; padding: 0; margin-bottom: var(--e-2); }
+.campo > span { margin-bottom: 0; }
+.campo small { color: var(--crema-suave); font-size: var(--t-sm); }
+.campo > input, .campo textarea {
+  width: 100%; min-height: 3rem; padding: .7rem .9rem;
+  font: inherit; color: var(--crema);
+  background: var(--grafito-900);
+  border: 1px solid #6b7178; border-radius: var(--radio-s);
+}
+.campo textarea { resize: vertical; }
+.campo > input::placeholder { color: var(--crema-suave); }
+.campo [aria-invalid="true"] { border-color: var(--sol); }
+
+.opciones { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.opcion { position: relative; cursor: pointer; }
+.opcion input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.opcion span {
+  display: flex; align-items: center; min-height: 3rem; padding: .6rem 1rem;
+  border: 1px solid #6b7178; border-radius: var(--radio-s);
+  font-size: var(--t-sm); font-weight: 600;
+}
+.opcion:hover span { border-color: var(--crema); }
+.opcion input:checked + span { background: var(--sol); border-color: var(--sol); color: var(--tinta); }
+.opcion input:focus-visible + span { outline: 2px solid var(--crema); outline-offset: 3px; }
+
+.formulario__error { color: var(--sol); font-size: var(--t-sm); font-weight: 600; }
+.formulario__error:empty { display: none; }
+.formulario__nav, .formulario__envio { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.formulario__nav [data-siguiente] { margin-left: auto; }
+.formulario__nota { font-size: var(--t-sm); color: var(--crema-suave); }
+.formulario__ref { color: var(--sol); }
+.resumen > div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--e-3); padding: var(--e-2) 0; border-top: 1px solid var(--linea-oscura); }
+.resumen dt { color: var(--crema-suave); font-size: var(--t-sm); }
+.resumen dd { margin: 0; overflow-wrap: anywhere; }
+.estimacion { padding: var(--e-4); border: 1px solid var(--sol); border-radius: var(--radio-m); }
+
+/* Solo al usar el botón "Imprimir": se imprime la solicitud y nada más */
+@media print {
+  .imprime-solicitud body { background: #fff; color: #000; }
+  .imprime-solicitud body > :not(main),
+  .imprime-solicitud main > :not(#proyecto),
+  .imprime-solicitud .proyecto .encabezado,
+  .imprime-solicitud .formulario__avance,
+  .imprime-solicitud .formulario__nav,
+  .imprime-solicitud .formulario__envio { display: none !important; }
+  .imprime-solicitud .proyecto, .imprime-solicitud .proyecto__panel { background: none; border: 0; padding: 0; color: #000; }
+  .imprime-solicitud .proyecto [data-revelar] { opacity: 1; transform: none; }
+  .imprime-solicitud .proyecto__grilla { display: block; }
+  .imprime-solicitud .resumen dt, .imprime-solicitud .formulario__nota, .imprime-solicitud .formulario__ref { color: #333; }
+  .imprime-solicitud .resumen > div { border-color: #ccc; }
+}

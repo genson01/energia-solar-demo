@@ -1,0 +1,41 @@
+/* ==========================================================================
+   CHAT — asistente virtual
+   ========================================================================== */
+.chat__abrir {
+  position: fixed; right: var(--e-4); bottom: var(--e-4); z-index: 60;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+  transition: opacity var(--dur-media), visibility var(--dur-media);
+}
+.en-intro .chat__abrir, .en-formulario .chat__abrir, .menu-movil-abierto .chat__abrir { opacity: 0; visibility: hidden; }
+.chat__panel {
+  position: fixed; right: var(--e-4); bottom: var(--e-4); z-index: 70;
+  width: min(24rem, calc(100vw - 2rem)); height: min(36rem, calc(100dvh - 6.5rem));
+  display: flex; flex-direction: column;
+  background: var(--grafito-700); color: var(--crema);
+  border: 1px solid var(--grafito-600); border-radius: var(--radio-l); overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+.chat__panel :focus-visible { outline-color: var(--sol); }
+.chat__cabeza { display: flex; align-items: center; justify-content: space-between; padding: var(--e-3) var(--e-4); background: var(--grafito-900); }
+.chat__cabeza h2 { font-size: var(--t-base); letter-spacing: 0; }
+.chat__cerrar { width: 2.75rem; height: 2.75rem; background: none; border: 0; cursor: pointer; font-size: 1.5rem; line-height: 1; }
+.chat__log { flex: 1; overflow-y: auto; padding: var(--e-4); display: flex; flex-direction: column; gap: var(--e-3); overscroll-behavior: contain; }
+.chat__msj { max-width: 88%; padding: .6rem .9rem; border-radius: var(--radio-m); background: var(--grafito-600); font-size: var(--t-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat__msj--yo { align-self: flex-end; background: var(--pizarra); }
+.chat__acciones { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.chat__accion {
+  padding: .5rem .8rem; border: 1px solid var(--sol); border-radius: 999px; background: none;
+  font-size: var(--t-sm); text-decoration: none; cursor: pointer; overflow-wrap: anywhere;
+}
+.chat__accion:hover { background: rgba(254, 201, 23, .14); }
+.chat__form { display: flex; gap: var(--e-2); padding: var(--e-3); border-top: 1px solid var(--linea-oscura); }
+.chat__form input {
+  flex: 1; min-width: 0; min-height: 3rem; padding: 0 .9rem; font: inherit; font-size: 1rem;
+  color: var(--crema); background: var(--grafito-900); border: 1px solid #6b7178; border-radius: var(--radio-s);
+}
+.chat__aviso { padding: 0 var(--e-4) var(--e-3); font-size: var(--t-xs); color: var(--crema-suave); }
+@media (max-width: 640px) {
+  .chat__abrir { min-height: 2.75rem; padding: .5rem 1rem; }
+  .footer { padding-bottom: 5rem; } /* que el botón no tape el pie */
+}
+@media print { .chat__abrir, .chat__panel { display: none !important; } }

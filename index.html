@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- PROTOTIPO: no indexar mientras no sea el sitio oficial autorizado -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Luz de Campo · Energía solar y bombeo solar cerca tuyo</title>
+  <meta name="description" content="Sistemas fotovoltaicos on-grid e híbridos para hogares y empresas, y bombeo solar para el campo. Proyectos desarrollados por ingenieros y técnicos de campo en Provincia de Buenos Aires.">
+  <meta name="theme-color" content="#16191C">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Luz de Campo Energía Solar">
+  <meta property="og:title" content="Luz de Campo · Energía solar y bombeo solar cerca tuyo">
+  <meta property="og:description" content="Sistemas fotovoltaicos para hogares y empresas, y bombeo solar para el campo.">
+  <meta property="og:locale" content="es_AR">
+
+  <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/formulario.css">
+
+  <!-- Marca la página como "con JS" antes de pintar, para animar sin parpadeos -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Los datos estructurados (JSON-LD) los genera js/main.js desde data/empresa.js -->
+</head>
+
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================================================== HEADER -->
+  <header class="header" data-header>
+    <p class="maqueta">Proyecto de muestra · <span class="maqueta__largo">marca y datos ficticios</span><span class="maqueta__corto">marca ficticia</span></p>
+    <div class="header__barra contenedor">
+      <a class="header__logo" href="#inicio" aria-label="Luz de Campo Energía Solar, ir al inicio">
+        <img src="assets/img/logo/luzdecampo-claro.svg" alt="" width="210" height="56">
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Principal" data-menu>
+        <ul class="nav__lista">
+          <li><a class="nav__link" href="#soluciones">Soluciones</a></li>
+          <li><a class="nav__link" href="#bombeo">Bombeo solar</a></li>
+          <li><a class="nav__link" href="#obras">Obras</a></li>
+          <li><a class="nav__link" href="#nosotros">Nosotros</a></li>
+          <li><a class="nav__link" href="#contacto">Contacto</a></li>
+        </ul>
+        <a class="btn btn--sol nav__cta-movil" href="https://wa.me/5492494490707" data-wa="tecnico">
+          Hablar con un técnico
+        </a>
+      </nav>
+
+      <a class="btn btn--linea btn--chico header__cta" href="https://wa.me/5492494490707" data-wa="tecnico">
+        <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+        Hablar con un técnico
+      </a>
+
+      <button class="hamburguesa" type="button" aria-controls="menu" aria-expanded="false" data-hamburguesa>
+        <span class="sr-only">Abrir menú</span>
+        <span class="hamburguesa__lineas" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================================================== INTRO
+         Solo se muestra con JS y si no se pidió "reducir movimiento". Lógica: js/intro.js -->
+    <section class="intro" aria-label="Bienvenida" data-intro>
+      <div class="intro__escena">
+        <svg class="intro__svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g-noche" x2="0" y2="1"><stop offset="0" class="ic-grafito"/><stop offset="1" class="ic-noche"/></linearGradient>
+            <linearGradient id="g-alba" x2="0" y2="1"><stop offset=".2" class="ic-pizarra"/><stop offset="1" class="ic-alba"/></linearGradient>
+            <linearGradient id="g-dia" x2="0" y2="1"><stop offset="0" class="ic-azul"/><stop offset="1" class="ic-claro"/></linearGradient>
+            <radialGradient id="g-sol"><stop offset="0" stop-color="#F59E0B" stop-opacity=".6"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="-400" width="2000" height="700" fill="url(#g-noche)"/>
+          <g data-estrellas></g>
+          <rect x="-400" width="2000" height="700" fill="url(#g-alba)" data-alba/>
+          <rect x="-400" width="2000" height="700" fill="url(#g-dia)" data-dia/>
+          <path class="intro__arco" data-intro-arco/>
+          <g data-intro-sol><circle r="110" fill="url(#g-sol)"/><circle class="intro__sol-anillo" r="46"/><circle class="intro__sol" r="30"/></g>
+          <path class="intro__sierra-lejos" d="M-400 470 C-200 420 0 400 160 430 S420 470 560 440 S860 380 1010 420 S1400 470 1600 430 V700 H-400 Z"/>
+          <path class="intro__suelo" d="M-400 500 H1600 V700 H-400 Z"/>
+
+          <!-- Empresa -->
+          <g class="intro__edificio">
+            <path d="M150 500 V420 L250 385 L350 420 V500 Z"/>
+            <path class="intro__panel" d="M166 410 L245 382 L245 375 L162 404 Z"/>
+            <g data-luz="0.36"><rect x="172" y="440" width="30" height="20"/><rect x="216" y="440" width="30" height="20"/><rect x="300" y="450" width="30" height="50"/></g>
+          </g>
+          <!-- Campo: paneles y tanque -->
+          <g class="intro__edificio">
+            <path d="M872 500 V468 H878 V500 Z M930 500 V450 H936 V500 Z"/>
+            <path class="intro__panel" d="M852 478 L950 436 L958 450 L862 492 Z"/>
+            <path d="M1012 500 V440 H1018 V500 Z M1072 500 V440 H1078 V500 Z"/>
+            <rect x="1004" y="380" width="82" height="62" rx="5"/>
+            <g class="intro__agua" data-luz="0.44"><rect x="1010" y="402" width="70" height="35" rx="3"/></g>
+          </g>
+
+          <!-- Casa a dos aguas con paneles en el techo -->
+          <g data-casa>
+            <g transform="translate(600 500) scale(2.45) translate(-368.5 -116)">
+              <path class="intro__fachada" d="M312 64 L369 12 L426 64 L418 64 V118 H320 V64 Z"/>
+              <path class="intro__celda" d="M373.9 20.2 L393.2 37.2 L388.0 43.2 L368.6 26.2 Z" data-celda="0.46" style="--c:var(--sol)"/>
+              <path class="intro__celda" d="M396.7 40.2 L416.0 57.2 L410.8 63.2 L391.4 46.2 Z" data-celda="0.36" style="--c:var(--pizarra)"/>
+              <path class="intro__celda" d="M367.3 27.8 L386.6 44.8 L381.4 50.8 L362.0 33.8 Z" data-celda="0.18" style="--c:var(--azul)"/>
+              <path class="intro__celda" d="M390.1 47.8 L409.4 64.8 L404.2 70.8 L384.8 53.8 Z" data-celda="0.27" style="--c:var(--azul-hondo)"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="intro__textos contenedor">
+          <p class="etiqueta intro__hora" aria-hidden="true"><span class="triangulo"></span><span data-hora>06:00</span></p>
+          <div class="intro__frases">
+            <div class="intro__frase" data-frase="0,.16"><p class="intro__titulo">Te damos la bienvenida.</p><p>Bajá para que salga el sol.</p></div>
+            <div class="intro__frase" data-frase=".18,.38"><p class="intro__titulo">Amanece.</p><p>Los paneles empiezan a generar.</p></div>
+            <div class="intro__frase" data-frase=".4,.6"><p class="intro__titulo">Tu casa, tu empresa, tu campo.</p><p>Energía durante las horas de sol.</p></div>
+            <div class="intro__frase" data-frase=".62,.84"><p class="intro__titulo">Y cuando el sol baja, respaldo.</p><p>Los sistemas híbridos suman baterías.</p></div>
+          </div>
+          <a class="intro__saltar" href="#inicio">Saltar intro</a>
+        </div>
+        <div class="intro__fundido" data-fundido></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo" data-hero>
+
+      <!-- Sierras de fondo -->
+      <svg class="hero__cielo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <path class="cielo__sierras" d="M0 612 C120 584 210 560 330 572 S540 618 700 590 S960 548 1200 600 L1200 700 L0 700 Z"/>
+        <line class="cielo__horizonte" x1="0" y1="580" x2="1200" y2="580"/>
+      </svg>
+
+      <div class="hero__grilla contenedor">
+        <div class="hero__texto">
+          <p class="etiqueta hero__kicker" data-revelar>
+            <span class="triangulo" aria-hidden="true"></span>
+            Ingeniería solar · Provincia de Buenos Aires
+          </p>
+          <h1 class="hero__titulo" id="hero-titulo" data-revelar>
+            Energía solar para tu casa, tu empresa y <em>tu campo.</em>
+          </h1>
+          <p class="hero__bajada" data-revelar>
+            Sistemas fotovoltaicos on-grid e híbridos y equipos de bombeo solar,
+            desarrollados por ingenieros y técnicos de campo.
+          </p>
+          <div class="hero__acciones" data-revelar>
+            <a class="btn btn--sol btn--grande" href="#proyecto">
+              Armá tu proyecto solar
+              <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+            </a>
+            <a class="btn btn--linea btn--grande" href="https://wa.me/5492494490707" data-wa="tecnico">
+              <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+              Hablar con un técnico
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tres caminos según dónde se usa la energía -->
+      <nav class="hero__caminos contenedor" aria-label="Elegí tu tipo de proyecto">
+        <a class="camino" href="#hogar">
+          <span class="etiqueta camino__num">01</span>
+          <span class="camino__nombre">Hogar</span>
+          <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="camino" href="#empresa">
+          <span class="etiqueta camino__num">02</span>
+          <span class="camino__nombre">Empresa e industria</span>
+          <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="camino" href="#bombeo">
+          <span class="etiqueta camino__num">03</span>
+          <span class="camino__nombre">Campo y bombeo</span>
+          <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+        </a>
+      </nav>
+    </section>
+
+    <!-- ===================================================== SOLUCIONES -->
+    <section class="seccion superficie-papel" id="soluciones" aria-labelledby="soluciones-titulo">
+      <div class="contenedor">
+        <header class="encabezado" data-revelar>
+          <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Soluciones</p>
+          <h2 class="encabezado__titulo" id="soluciones-titulo">¿Dónde vas a usar la energía?</h2>
+          <p class="encabezado__bajada">
+            Cada proyecto se diseña según el lugar, el consumo y la forma de uso.
+            Elegí tu caso y te orientamos.
+          </p>
+        </header>
+
+        <div class="soluciones">
+          <article class="solucion" id="hogar" data-revelar>
+            <p class="etiqueta solucion__num">01 · Hogar</p>
+            <h3 class="solucion__titulo">Sistemas on-grid e híbridos para tu casa</h3>
+            <p class="solucion__texto">
+              Un sistema <strong>on-grid</strong> genera energía trabajando junto a la red eléctrica.
+              Uno <strong>híbrido</strong> suma baterías para tener respaldo.
+              Te ayudamos a definir cuál conviene en tu caso.
+            </p>
+            <ul class="specs">
+              <li><span class="etiqueta">Tipo</span> On-grid · Híbrido</li>
+              <li><span class="etiqueta">Para</span> Viviendas</li>
+            </ul>
+            <a class="enlace-accion" href="https://wa.me/5492494490707" data-wa="hogar">
+              Consultar por mi casa
+              <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+            </a>
+          </article>
+
+          <article class="solucion" id="empresa" data-revelar>
+            <p class="etiqueta solucion__num">02 · Empresa e industria</p>
+            <h3 class="solucion__titulo">Generación fotovoltaica para comercios e industria</h3>
+            <p class="solucion__texto">
+              Proyectos dimensionados según el consumo y la operación de cada empresa.
+            </p>
+            <ul class="specs">
+              <li><span class="etiqueta">Tipo</span> Fotovoltaica · On-grid · Híbrido</li>
+              <li><span class="etiqueta">Para</span> Comercios · Industria</li>
+            </ul>
+            <a class="enlace-accion" href="https://wa.me/5492494490707" data-wa="empresa">
+              Consultar por mi empresa
+              <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+            </a>
+          </article>
+
+          <article class="solucion solucion--destacada" data-revelar>
+            <p class="etiqueta solucion__num">03 · Campo</p>
+            <h3 class="solucion__titulo">Bombeo solar para el agro</h3>
+            <p class="solucion__texto">
+              Agua para hacienda o riego con la energía del sol,
+              especialmente útil en lugares alejados de la red eléctrica.
+            </p>
+            <ul class="specs">
+              <li><span class="etiqueta">Tipo</span> Bombeo solar</li>
+              <li><span class="etiqueta">Para</span> Agricultura · Industria</li>
+            </ul>
+            <a class="enlace-accion" href="#bombeo">
+              Ver cómo funciona
+              <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <aside class="distribucion" data-revelar>
+          <div>
+            <p class="etiqueta"><span class="triangulo" aria-hidden="true"></span> Distribución de productos</p>
+            <p class="distribucion__texto">Somos distribuidores autorizados de marcas del sector.</p>
+          </div>
+          <a class="btn btn--tinta" href="https://wa.me/5492494490707" data-wa="distribucion">
+            Consultar productos
+            <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================== BOMBEO SOLAR -->
+    <section class="seccion bombeo" id="bombeo" aria-labelledby="bombeo-titulo">
+      <div class="contenedor bombeo__grilla">
+        <div class="bombeo__texto">
+          <header class="encabezado" data-revelar>
+            <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Bombeo solar</p>
+            <h2 class="encabezado__titulo" id="bombeo-titulo">Agua donde no llega la red.</h2>
+            <p class="encabezado__bajada">
+              Los paneles alimentan la bomba durante las horas de sol y el agua se
+              acumula en un tanque para usarla cuando se necesita.
+            </p>
+          </header>
+
+          <ol class="pasos" data-pasos data-revelar>
+            <li>
+              <button class="paso" type="button" data-paso="paneles" aria-pressed="false">
+                <span class="etiqueta paso__num">01</span>
+                <span class="paso__cuerpo">
+                  <span class="paso__titulo">Captación</span>
+                  <span class="paso__texto">Los paneles solares transforman la luz en electricidad.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="paso" type="button" data-paso="control" aria-pressed="false">
+                <span class="etiqueta paso__num">02</span>
+                <span class="paso__cuerpo">
+                  <span class="paso__titulo">Control</span>
+                  <span class="paso__texto">Un controlador regula la energía que llega a la bomba.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="paso" type="button" data-paso="bomba" aria-pressed="false">
+                <span class="etiqueta paso__num">03</span>
+                <span class="paso__cuerpo">
+                  <span class="paso__titulo">Bombeo</span>
+                  <span class="paso__texto">La bomba extrae el agua del pozo o la perforación.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="paso" type="button" data-paso="tanque" aria-pressed="false">
+                <span class="etiqueta paso__num">04</span>
+                <span class="paso__cuerpo">
+                  <span class="paso__titulo">Reserva</span>
+                  <span class="paso__texto">El tanque almacena el agua para bebederos o riego.</span>
+                </span>
+              </button>
+            </li>
+          </ol>
+
+          <p class="bombeo__nota">
+            Cada sistema se dimensiona según la profundidad, el caudal necesario y el uso del agua.
+          </p>
+          <a class="btn btn--sol" href="https://wa.me/5492494490707" data-wa="bombeo">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+            Consultar por bombeo solar
+          </a>
+        </div>
+
+        <!-- Diagrama ilustrativo (no representa una obra específica) -->
+        <figure class="diagrama" data-revelar>
+          <svg viewBox="0 0 520 560" role="img" aria-labelledby="diagrama-titulo" data-diagrama>
+            <title id="diagrama-titulo">Esquema de un sistema de bombeo solar: paneles, controlador, bomba en el pozo y tanque de reserva.</title>
+            <defs>
+              <pattern id="p-suelo" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="10" class="d-trama"/>
+              </pattern>
+            </defs>
+
+            <!-- Suelo -->
+            <rect x="0" y="340" width="520" height="220" fill="url(#p-suelo)" class="d-suelo"/>
+            <line x1="0" y1="340" x2="520" y2="340" class="d-linea"/>
+
+            <!-- Sol -->
+            <g class="d-sol"><circle cx="70" cy="70" r="24"/><circle cx="70" cy="70" r="38" class="d-sol-anillo"/></g>
+
+            <!-- Cables (energía) -->
+            <path class="d-cable" d="M282 206 C318 222 330 248 330 280"/>
+            <path class="d-cable" d="M300 312 H226 V474"/>
+
+            <!-- Cañería (agua) -->
+            <path class="d-cano" d="M240 470 V300 H395 V170 H420"/>
+            <path class="d-cano" d="M475 232 V318"/>
+
+            <!-- 01 Paneles -->
+            <g class="d-parte" data-parte="paneles">
+              <line x1="205" y1="240" x2="205" y2="340" class="d-linea"/>
+              <polygon points="110,232 270,172 302,218 142,278" class="d-panel"/>
+              <path d="M150 217 L182 263 M190 202 L222 248 M230 187 L262 233 M126 255 L286 195" class="d-celdas"/>
+              <text x="110" y="310" class="d-label">01 PANELES</text>
+            </g>
+
+            <!-- 02 Control -->
+            <g class="d-parte" data-parte="control">
+              <rect x="300" y="280" width="60" height="44" rx="4" class="d-caja"/>
+              <text x="330" y="307" text-anchor="middle" class="d-label d-label--caja">CTRL</text>
+              <line x1="330" y1="324" x2="330" y2="340" class="d-linea"/>
+              <text x="300" y="270" class="d-label">02 CONTROL</text>
+            </g>
+
+            <!-- 03 Pozo y bomba -->
+            <g class="d-parte" data-parte="bomba">
+              <rect x="208" y="340" width="44" height="190" class="d-pozo"/>
+              <rect x="210" y="430" width="40" height="98" class="d-napa"/>
+              <rect x="218" y="470" width="28" height="38" rx="3" class="d-caja"/>
+              <text x="266" y="495" class="d-label">03 BOMBA</text>
+            </g>
+
+            <!-- 04 Tanque -->
+            <g class="d-parte" data-parte="tanque">
+              <line x1="430" y1="232" x2="430" y2="340" class="d-linea"/>
+              <line x1="492" y1="232" x2="492" y2="340" class="d-linea"/>
+              <rect x="420" y="140" width="82" height="92" rx="6" class="d-tanque"/>
+              <rect x="424" y="180" width="74" height="48" rx="3" class="d-agua"/>
+              <rect x="448" y="318" width="64" height="22" rx="2" class="d-tanque"/>
+              <text x="420" y="128" class="d-label">04 TANQUE</text>
+            </g>
+          </svg>
+          <figcaption class="etiqueta diagrama__pie">Esquema ilustrativo · no representa una obra específica</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================== OBRAS -->
+    <section class="seccion superficie-papel" id="obras" aria-labelledby="obras-titulo">
+      <div class="contenedor">
+        <header class="encabezado encabezado--fila" data-revelar>
+          <div>
+            <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Obras realizadas</p>
+            <h2 class="encabezado__titulo" id="obras-titulo">Nuestras instalaciones.</h2>
+          </div>
+        </header>
+
+        <!-- Marcos vacíos: se completan con fotos reales autorizadas.
+             Cada <figure> lleva su foto, su alt descriptivo y la ficha confirmada. -->
+        <div class="obras" data-revelar>
+          <figure class="marco marco--obra obra--a">
+            <div class="marco__vacio"><span class="etiqueta">Obra 01</span><span class="marco__nota">Foto de la obra</span></div>
+            <figcaption class="obra__ficha"><span class="etiqueta">Tipo · Localidad</span><span>Ficha de la obra</span></figcaption>
+          </figure>
+          <figure class="marco marco--obra obra--b">
+            <div class="marco__vacio"><span class="etiqueta">Obra 02</span><span class="marco__nota">Foto de la obra</span></div>
+            <figcaption class="obra__ficha"><span class="etiqueta">Tipo · Localidad</span><span>Ficha de la obra</span></figcaption>
+          </figure>
+          <figure class="marco marco--obra obra--c">
+            <div class="marco__vacio"><span class="etiqueta">Obra 03</span><span class="marco__nota">Foto de la obra</span></div>
+            <figcaption class="obra__ficha"><span class="etiqueta">Tipo · Localidad</span><span>Ficha de la obra</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="obras__cierre" data-revelar>
+          <p>¿Tenés un proyecto parecido?</p>
+          <a class="btn btn--tinta" href="https://wa.me/5492494490707" data-wa="proyectos">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+            Consultar un proyecto similar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== ARMÁ TU PROYECTO (avance) -->
+    <section class="seccion proyecto" id="proyecto" aria-labelledby="proyecto-titulo">
+      <div class="contenedor proyecto__grilla">
+        <header class="encabezado" data-revelar>
+          <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Armá tu proyecto</p>
+          <h2 class="encabezado__titulo" id="proyecto-titulo">Contanos tu caso en cinco pasos.</h2>
+          <p class="encabezado__bajada">
+            Respondé unas preguntas simples y le llegan al equipo técnico todos los datos
+            para orientarte. No es un presupuesto: es el primer paso para armarlo.
+          </p>
+        </header>
+
+        <div class="proyecto__panel" data-revelar>
+          <noscript>
+            <a class="btn btn--sol" href="https://wa.me/5492494490707">Consultá por WhatsApp</a>
+          </noscript>
+
+          <!-- Preguntas PROVISORIAS hasta que la empresa las confirme (docs/pendientes-cliente.md) -->
+          <form class="formulario" data-formulario novalidate hidden>
+            <div class="formulario__avance">
+              <p class="etiqueta" data-avance aria-live="polite">Paso 1 de 5</p>
+              <div class="formulario__barra" aria-hidden="true"><span data-barra></span></div>
+            </div>
+
+            <section class="formulario__paso" data-etapa="Tipo de proyecto">
+              <h3 tabindex="-1">¿Para qué es el proyecto?</h3>
+              <fieldset class="campo"><legend>Tipo de proyecto</legend><div class="opciones"><label class="opcion"><input type="radio" name="tipo" value="Hogar" required><span>Hogar</span></label><label class="opcion"><input type="radio" name="tipo" value="Empresa"><span>Empresa o industria</span></label><label class="opcion"><input type="radio" name="tipo" value="Bombeo"><span>Campo y bombeo</span></label></div></fieldset>
+            </section>
+
+            <section class="formulario__paso" data-etapa="Ubicación" hidden>
+              <h3 tabindex="-1">¿Dónde está?</h3>
+              <label class="campo"><span>Localidad o partido</span><input name="localidad" type="text" required maxlength="80" autocomplete="address-level2" placeholder="Ej.: Buenos Aires"></label>
+              <fieldset class="campo"><legend>Zona</legend><div class="opciones"><label class="opcion"><input type="radio" name="zona" value="Urbana"><span>Urbana</span></label><label class="opcion"><input type="radio" name="zona" value="Rural"><span>Rural</span></label></div></fieldset>
+            </section>
+
+            <section class="formulario__paso" data-etapa="Consumo o uso del agua" hidden>
+              <div data-si="Hogar Empresa">
+                <h3 tabindex="-1">¿Cuánta energía usás?</h3>
+                <fieldset class="campo"><legend>¿Hay red eléctrica?</legend><div class="opciones"><label class="opcion"><input type="radio" name="red" value="Sí"><span>Sí</span></label><label class="opcion"><input type="radio" name="red" value="No"><span>No</span></label></div></fieldset>
+                <label class="campo"><span>Consumo por mes en kWh (opcional)</span><input name="consumo" type="number" min="1" max="1000000" inputmode="numeric"><small>Figura en la factura de luz. Si viene por bimestre, dividilo por dos. Si no lo sabés, dejalo vacío.</small></label>
+              </div>
+              <div data-si="Bombeo">
+                <h3 tabindex="-1">¿Cómo vas a usar el agua?</h3>
+                <fieldset class="campo"><legend>Uso</legend><div class="opciones"><label class="opcion"><input type="radio" name="uso" value="Hacienda"><span>Hacienda</span></label><label class="opcion"><input type="radio" name="uso" value="Riego"><span>Riego</span></label><label class="opcion"><input type="radio" name="uso" value="Otro"><span>Otro</span></label></div></fieldset>
+                <fieldset class="campo"><legend>Fuente de agua</legend><div class="opciones"><label class="opcion"><input type="radio" name="fuente" value="Perforación"><span>Perforación</span></label><label class="opcion"><input type="radio" name="fuente" value="Pozo"><span>Pozo</span></label><label class="opcion"><input type="radio" name="fuente" value="Superficial"><span>Superficial</span></label><label class="opcion"><input type="radio" name="fuente" value="No sé"><span>No sé</span></label></div></fieldset>
+                <label class="campo"><span>Profundidad en metros (opcional)</span><input name="profundidad" type="number" min="0" max="1000" step="any" inputmode="decimal"></label>
+                <label class="campo"><span>Litros por día (opcional)</span><input name="litros" type="number" min="1" max="10000000" inputmode="numeric"><small>Si no los sabés, dejalos vacíos: se definen con el equipo.</small></label>
+              </div>
+            </section>
+
+            <section class="formulario__paso" data-etapa="Necesidades" hidden>
+              <h3 tabindex="-1">¿Qué necesitás?</h3>
+              <div data-si="Hogar Empresa">
+                <fieldset class="campo"><legend>Objetivos</legend><div class="opciones"><label class="opcion"><input type="checkbox" name="objetivo" value="Bajar el consumo de red"><span>Bajar el consumo de red</span></label><label class="opcion"><input type="checkbox" name="objetivo" value="Respaldo ante cortes"><span>Respaldo ante cortes</span></label><label class="opcion"><input type="checkbox" name="objetivo" value="No tengo red eléctrica"><span>No tengo red eléctrica</span></label></div></fieldset>
+                <fieldset class="campo"><legend>Lugar para los paneles</legend><div class="opciones"><label class="opcion"><input type="radio" name="lugar" value="Techo"><span>Techo</span></label><label class="opcion"><input type="radio" name="lugar" value="Suelo"><span>Suelo</span></label><label class="opcion"><input type="radio" name="lugar" value="No sé"><span>No sé</span></label></div></fieldset>
+              </div>
+              <div data-si="Bombeo">
+                <fieldset class="campo"><legend>Situación</legend><div class="opciones"><label class="opcion"><input type="radio" name="situacion" value="Sistema nuevo"><span>Sistema nuevo</span></label><label class="opcion"><input type="radio" name="situacion" value="Reemplazar molino"><span>Reemplazar molino</span></label><label class="opcion"><input type="radio" name="situacion" value="Reemplazar bomba"><span>Reemplazar bomba</span></label></div></fieldset>
+              </div>
+              <fieldset class="campo"><legend>¿Para cuándo?</legend><div class="opciones"><label class="opcion"><input type="radio" name="plazo" value="Lo antes posible"><span>Lo antes posible</span></label><label class="opcion"><input type="radio" name="plazo" value="Próximos meses"><span>Próximos meses</span></label><label class="opcion"><input type="radio" name="plazo" value="Solo averiguo"><span>Solo averiguo</span></label></div></fieldset>
+              <label class="campo"><span>Tu nombre</span><input name="nombre" type="text" required maxlength="80" autocomplete="name"></label>
+              <label class="campo"><span>Algo más que quieras contar (opcional)</span><textarea name="comentario" rows="3" maxlength="500"></textarea></label>
+            </section>
+
+            <section class="formulario__paso" data-etapa="Resumen y envío" hidden>
+              <h3 tabindex="-1">Solicitud de presupuesto</h3>
+              <p class="etiqueta formulario__ref" data-referencia></p>
+              <dl class="resumen" data-resumen></dl>
+              <div class="estimacion" data-estimacion hidden></div>
+              <p class="formulario__nota">Es una solicitud, no un presupuesto cerrado. Los datos no se guardan en esta web: salen solo si los enviás.</p>
+              <div class="formulario__envio">
+                <a class="btn btn--sol" data-enviar-wa target="_blank" rel="noopener"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>Enviar por WhatsApp</a>
+                <a class="btn btn--linea" data-enviar-mail>Enviar por email</a>
+                <button class="btn btn--linea" type="button" data-imprimir>Imprimir o guardar PDF</button>
+              </div>
+            </section>
+
+            <p class="formulario__error" role="alert" data-error></p>
+            <div class="formulario__nav">
+              <button class="btn btn--linea" type="button" data-atras hidden>Atrás</button>
+              <button class="btn btn--sol" type="submit" data-siguiente>Siguiente</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== NOSOTROS -->
+    <section class="seccion superficie-papel" id="nosotros" aria-labelledby="nosotros-titulo">
+      <div class="contenedor nosotros">
+        <div class="nosotros__dato" data-revelar>
+          <span class="nosotros__numero">+10</span>
+          <span class="etiqueta">años en el rubro</span>
+        </div>
+        <div class="nosotros__texto" data-revelar>
+          <p class="etiqueta encabezado__kicker"><span class="triangulo" aria-hidden="true"></span> Nosotros</p>
+          <h2 class="encabezado__titulo" id="nosotros-titulo">Ingenieros y técnicos de campo, cerca tuyo.</h2>
+          <p class="encabezado__bajada">
+            Somos una empresa especializada en energías renovables. Desarrollamos cada
+            proyecto con ingenieros y técnicos de campo, con confianza y responsabilidad.
+          </p>
+        </div>
+        <figure class="marco marco--equipo" data-revelar>
+          <div class="marco__vacio"><span class="etiqueta">Foto del equipo</span><span class="marco__nota">Foto del equipo</span></div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================== CONTACTO / FOOTER -->
+  <footer class="footer" id="contacto">
+    <div class="contenedor">
+      <div class="footer__cta" data-revelar>
+        <h2 class="footer__titulo">Hablemos de tu proyecto.</h2>
+        <div class="footer__acciones">
+          <a class="btn btn--sol btn--grande" href="https://wa.me/5492494490707" data-wa="general">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+            Escribinos por WhatsApp
+          </a>
+          <a class="btn btn--linea btn--grande" href="#proyecto">
+            Armá tu proyecto solar
+            <svg class="icono icono--flecha" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <ul class="footer__datos">
+        <li>
+          <span class="etiqueta">WhatsApp y teléfono</span>
+          <a href="tel:+5492494490707" data-dato="telefono">+54 9 2494 49-0707</a>
+        </li>
+        <li>
+          <span class="etiqueta">Email</span>
+          <a href="mailto:contacto@ejemplo.com" data-dato="email">contacto@ejemplo.com</a>
+        </li>
+        <li>
+          <span class="etiqueta">Ubicación</span>
+          <span data-dato="direccion">Provincia de Buenos Aires</span>
+        </li>
+      </ul>
+
+      <div class="footer__base">
+        <img class="footer__logo" src="assets/img/logo/luzdecampo-claro.svg" alt="Luz de Campo Energía Solar" width="210" height="56" loading="lazy">
+        <p class="etiqueta footer__aviso">Proyecto de muestra · marca y datos ficticios · diseño y desarrollo: Franco Genson</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Íconos reutilizables (se usan con <use href="#id">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  </svg>
+
+  <script src="data/empresa.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/formulario.js"></script>
+</body>
+</html>

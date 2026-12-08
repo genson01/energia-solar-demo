@@ -1,0 +1,56 @@
+/* ==========================================================================
+   INTRO — "Un día de sol". Escena fija que avanza con el scroll (js/intro.js)
+   ========================================================================== */
+.intro { display: none; position: relative; height: 420vh; background: var(--grafito-800); }
+.js .intro { display: block; }
+.intro__escena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.intro__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.ic-grafito { stop-color: var(--grafito-900); }
+.ic-noche   { stop-color: #1d2a3a; }
+.ic-pizarra { stop-color: var(--pizarra); }
+.ic-alba    { stop-color: var(--alba); }
+.ic-azul    { stop-color: var(--azul-hondo); }
+.ic-claro   { stop-color: #9CC4EE; }
+
+[data-alba], [data-dia] { opacity: 0; }
+[data-estrellas] circle { fill: var(--crema); }
+.intro__arco { fill: none; stroke: rgba(242, 239, 232, .28); stroke-width: 1.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+.intro__sol { fill: var(--sol); }
+.intro__sol-anillo { fill: none; stroke: var(--sol); stroke-opacity: .5; stroke-width: 1.5; }
+.intro__sierra-lejos { fill: var(--grafito-700); }
+.intro__suelo { fill: var(--grafito-900); }
+.intro__edificio path, .intro__edificio > rect { fill: var(--grafito-600); }
+.intro__edificio .intro__panel { fill: var(--azul); }
+[data-luz] { opacity: 0; }
+[data-luz] rect { fill: var(--sol); }
+.intro__agua rect { fill: var(--azul); }
+.intro__fachada { fill: var(--grafito-800); }
+.intro__celda { fill: var(--grafito-600); }
+
+.intro__textos {
+  position: absolute; inset: 71.5% 0 0 0;
+  display: flex; flex-direction: column; gap: var(--e-3);
+  padding-block: var(--e-4) var(--e-5);
+}
+.intro__hora { color: var(--sol); }
+.intro__frases { position: relative; flex: 1; }
+.intro__frase { position: absolute; inset: 0 0 auto 0; opacity: 0; color: var(--crema-suave); font-size: var(--t-lg); }
+.intro__titulo {
+  font-family: var(--f-display); font-stretch: 115%; font-weight: 750;
+  font-size: clamp(1.6rem, 1rem + 2.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.03em;
+  color: var(--crema); margin-bottom: var(--e-2);
+}
+.intro__saltar {
+  align-self: flex-end; padding: .5rem 0;
+  font-size: var(--t-sm); color: var(--crema-suave);
+}
+.intro__saltar:hover { color: var(--crema); }
+.intro__fundido { position: absolute; inset: 0; background: var(--grafito-800); opacity: 0; pointer-events: none; }
+
+.en-intro .nav__link { color: var(--crema); }
+.header { transition: opacity var(--dur-media), visibility var(--dur-media), background-color var(--dur-media) var(--ease-out); }
+.en-zoom .header:not(.menu-abierto) { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .js .intro { display: none; } }
+@media print { .js .intro { display: none; } }
